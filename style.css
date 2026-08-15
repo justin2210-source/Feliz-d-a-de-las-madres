@@ -1,0 +1,579 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+    background: #000;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+/* =========================
+   ESTRELLAS
+========================= */
+
+#estrellas {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.estrella {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+
+    animation: brillo 2s infinite ease-in-out;
+}
+
+@keyframes brillo {
+
+    0%, 100% {
+        opacity: 0.2;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.8);
+
+        box-shadow:
+            0 0 12px white;
+    }
+}
+
+
+/* =========================
+   PANTALLA INICIAL
+========================= */
+
+.inicio {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    z-index: 10;
+
+    transition: opacity 0.8s ease;
+}
+
+.inicio h1 {
+    font-size: 45px;
+    margin-bottom: 20px;
+
+    color: #ff6b8a;
+
+    text-shadow:
+        0 0 10px #ff416c,
+        0 0 25px #ff174f;
+}
+
+.inicio p {
+    font-size: 18px;
+    margin-bottom: 30px;
+
+    color: #ddd;
+}
+
+#botonInicio {
+    padding: 15px 30px;
+
+    border: 2px solid #ff5277;
+    border-radius: 30px;
+
+    background: transparent;
+    color: white;
+
+    font-size: 18px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+    box-shadow:
+        0 0 10px #ff5277;
+}
+
+#botonInicio:hover {
+    background: #ff5277;
+    color: white;
+
+    transform: scale(1.08);
+
+    box-shadow:
+        0 0 20px #ff5277,
+        0 0 40px #ff174f;
+}
+
+.inicio.oculto {
+    opacity: 0;
+    pointer-events: none;
+}
+
+
+/* =========================
+   ESCENA
+========================= */
+
+.escena {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition: opacity 0.8s ease;
+
+    z-index: 5;
+}
+
+.escena.activa {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+
+/* =========================
+   SUELO
+========================= */
+
+.tierra {
+    position: absolute;
+
+    bottom: 0;
+
+    width: 100%;
+    height: 100px;
+
+    background:
+        linear-gradient(
+            to top,
+            #061b08,
+            #0d4214,
+            #155d1c
+        );
+
+    box-shadow:
+        0 -10px 30px rgba(40, 180, 50, 0.2);
+}
+
+
+/* =========================
+   FLOR
+========================= */
+
+.girasol {
+    position: absolute;
+
+    bottom: 65px;
+
+    width: 280px;
+    height: 580px;
+
+    display: flex;
+    justify-content: center;
+}
+
+
+/* =========================
+   TALLO
+========================= */
+
+.tallo {
+    position: absolute;
+
+    bottom: 0;
+
+    width: 17px;
+    height: 0;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            to right,
+            #064713,
+            #32a640,
+            #064713
+        );
+
+    box-shadow:
+        0 0 12px rgba(40, 180, 50, 0.5);
+
+    transition: height 2s ease;
+}
+
+.tallo.crecer {
+    height: 430px;
+}
+
+
+/* =========================
+   HOJAS
+========================= */
+
+.hoja {
+    position: absolute;
+
+    width: 90px;
+    height: 45px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #176b21,
+            #42b84d,
+            #176b21
+        );
+
+    border-radius: 100% 0 100% 0;
+
+    opacity: 0;
+
+    filter:
+        drop-shadow(
+            0 0 7px
+            rgba(50, 200, 70, 0.5)
+        );
+
+    transition:
+        opacity 0.6s ease,
+        transform 0.8s ease;
+}
+
+.hoja-izquierda {
+    left: 35px;
+    bottom: 205px;
+
+    transform:
+        rotate(-35deg)
+        scale(0);
+}
+
+.hoja-derecha {
+    right: 35px;
+    bottom: 290px;
+
+    transform:
+        rotate(35deg)
+        scale(0);
+}
+
+.hoja-izquierda.aparecer {
+    opacity: 1;
+
+    transform:
+        rotate(-35deg)
+        scale(1);
+}
+
+.hoja-derecha.aparecer {
+    opacity: 1;
+
+    transform:
+        rotate(35deg)
+        scale(1);
+}
+
+
+/* =========================
+   ROSA
+========================= */
+
+.flor {
+    position: absolute;
+
+    left: 50%;
+    bottom: 400px;
+
+    width: 220px;
+    height: 220px;
+
+    transform: translateX(-50%) scale(0);
+
+    transition:
+        transform 0.8s cubic-bezier(.17,.67,.3,1.4);
+
+    filter:
+        drop-shadow(
+            0 0 18px rgba(255, 40, 90, 0.8)
+        );
+}
+
+.flor.aparecer {
+    transform: translateX(-50%) scale(1);
+}
+
+
+/* =========================
+   PÉTALOS DE LA ROSA
+========================= */
+
+.petalos {
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+}
+
+.petalo {
+    position: absolute;
+
+    width: 70px;
+    height: 85px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff9ab0,
+            #ff3f68 45%,
+            #b80032
+        );
+
+    border-radius:
+        50%
+        50%
+        45%
+        45%;
+
+    opacity: 0;
+
+    transform:
+        translate(-50%, -50%)
+        scale(0);
+
+    filter:
+        drop-shadow(
+            0 0 8px rgba(255, 50, 90, 0.7)
+        );
+
+    animation:
+        aparecerRosa
+        0.45s
+        ease
+        forwards;
+}
+
+@keyframes aparecerRosa {
+
+    0% {
+        opacity: 0;
+
+        transform:
+            translate(-50%, -50%)
+            scale(0)
+            rotate(0deg);
+    }
+
+    70% {
+        opacity: 1;
+
+        transform:
+            translate(-50%, -50%)
+            scale(1.12)
+            rotate(var(--rotacion));
+    }
+
+    100% {
+        opacity: 1;
+
+        transform:
+            translate(-50%, -50%)
+            scale(1)
+            rotate(var(--rotacion));
+    }
+}
+
+
+/* =========================
+   CENTRO DE LA ROSA
+========================= */
+
+.centro {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: 65px;
+    height: 65px;
+
+    transform:
+        translate(-50%, -50%)
+        scale(0);
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            #ff8fa5,
+            #e52b55 45%,
+            #980025 75%,
+            #560018
+        );
+
+    box-shadow:
+        0 0 15px #ff3f68,
+        0 0 35px rgba(255, 40, 80, 0.7);
+
+    transition:
+        transform 0.8s
+        cubic-bezier(.17,.67,.3,1.4);
+
+    z-index: 50;
+}
+
+.centro.aparecer {
+    transform:
+        translate(-50%, -50%)
+        scale(1);
+}
+
+
+/* =========================
+   BRILLO DE LA ROSA
+========================= */
+
+.flor::after {
+    content: "";
+
+    position: absolute;
+
+    inset: -30px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255, 30, 80, 0.25),
+            transparent 65%
+        );
+
+    animation:
+        auraRosa
+        2s
+        infinite
+        ease-in-out;
+
+    pointer-events: none;
+}
+
+@keyframes auraRosa {
+
+    0%, 100% {
+        transform: scale(0.9);
+        opacity: 0.4;
+    }
+
+    50% {
+        transform: scale(1.12);
+        opacity: 0.8;
+    }
+}
+
+
+/* =========================
+   MENSAJE
+========================= */
+
+.mensaje {
+    position: absolute;
+
+    bottom: 25px;
+
+    width: 90%;
+    max-width: 600px;
+
+    text-align: center;
+
+    opacity: 0;
+
+    transform: translateY(25px);
+
+    transition:
+        opacity 1.5s ease,
+        transform 1.5s ease;
+}
+
+.mensaje h2 {
+    font-size: 35px;
+
+    margin-bottom: 15px;
+
+    color: #ff6b8a;
+
+    text-shadow:
+        0 0 10px #ff416c,
+        0 0 25px #ff174f;
+}
+
+.mensaje p {
+    font-size: 17px;
+
+    line-height: 1.6;
+
+    color: #eee;
+
+    margin-bottom: 8px;
+}
+
+.mensaje.aparecer {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* =========================
+   CELULAR
+========================= */
+
+@media (max-width: 600px) {
+
+    .inicio h1 {
+        font-size: 32px;
+    }
+
+    .inicio p {
+        font-size: 16px;
+    }
+
+    .girasol {
+        transform: scale(0.72);
+        transform-origin: bottom center;
+    }
+
+    .mensaje {
+        bottom: 15px;
+    }
+
+    .mensaje h2 {
+        font-size: 26px;
+    }
+
+    .mensaje p {
+        font-size: 15px;
+    }
+}
